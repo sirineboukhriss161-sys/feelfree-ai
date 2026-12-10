@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FeelFree AI — Exprime-toi. Respire. Avance.</title>
+<meta name="claude:search" content="Prototype étudiant d’application de soutien émotionnel, FeelFree AI, avec barre latérale et espace de travail. On y discute avec un assistant de démonstration, on note son humeur au quotidien, on suit un exercice de respiration guidé et on voit le schéma Agent IA + RAG. Style tableau de bord doux, violet, mode démo.">
+<style>
+:root{--bg:#f5f3fb;--side:#1e1838;--card:#fff;--text:#211c35;--muted:#6b6584;--acc:#7c5cff;--soft:#efeaff;--line:#e4dff2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#110e1d;--side:#0b0915;--card:#1c1830;--text:#ece8f8;--muted:#a59fbe;--acc:#a68cff;--soft:#2a2347;--line:#2e2846;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#110e1d;--side:#0b0915;--card:#1c1830;--text:#ece8f8;--muted:#a59fbe;--acc:#a68cff;--soft:#2a2347;--line:#2e2846;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex}
+aside{width:230px;background:var(--side);color:#d9d3f5;padding:1.2rem .8rem;flex-shrink:0;overflow-y:auto}
+.logo{font-weight:800;font-size:1.25rem;color:#fff;margin:0 .5rem 1.2rem}.logo small{display:block;font-size:.65rem;letter-spacing:.15em;color:#a89de0}
+aside a{display:block;color:inherit;text-decoration:none;padding:.55rem .7rem;border-radius:8px;margin-bottom:2px}
+aside a.on,aside a:hover{background:#ffffff1a;color:#fff}
+main{flex:1;overflow-y:auto;padding:1.5rem}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);margin-bottom:1rem;gap:.5rem;flex-wrap:wrap}
+.badge{background:var(--soft);color:var(--acc);padding:.2rem .6rem;border-radius:99px;font-size:.75rem;font-weight:700}
+.view{display:none;max-width:900px}.view.on{display:block}
+.kicker{font-size:.72rem;letter-spacing:.14em;color:var(--acc);font-weight:700;text-transform:uppercase}
+h1{font-size:1.9rem;margin:.2rem 0 .3rem}h3{margin:.2rem 0 .6rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;margin:1rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem}
+.stat b{font-size:1.7rem;display:block;color:var(--acc)}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:.6rem 1rem;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:var(--soft);color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+#log{max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:.5rem}
+.msg{padding:.6rem .85rem;border-radius:12px;max-width:85%}.me{align-self:flex-end;background:var(--acc);color:#fff}.bot{background:var(--soft)}
+.row{display:flex;gap:.5rem;margin-top:.7rem}input,select,textarea{flex:1;font:inherit;padding:.55rem;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text)}
+.note{font-size:.8rem;color:var(--muted)}
+.moods button{font-size:1.6rem;background:var(--soft);border:2px solid transparent;border-radius:12px;padding:.4rem .7rem;cursor:pointer}.moods button.sel{border-color:var(--acc)}
+#circle{width:160px;height:160px;border-radius:50%;background:var(--soft);border:3px solid var(--acc);margin:1rem auto;display:grid;place-items:center;font-weight:700;transition:transform 4s ease-in-out}
+.flow{display:grid;gap:.5rem}.step{border-left:4px solid var(--acc);background:var(--soft);padding:.55rem .8rem;border-radius:8px}
+ul{padding-left:1.2rem}
+@media(max-width:720px){body{flex-direction:column}aside{width:auto;display:flex;overflow-x:auto;gap:.2rem;padding:.6rem}.logo{display:none}aside a{white-space:nowrap}}
+</style></head><body>
+<aside><div class="logo">FeelFree AI<small>SOUTIEN ÉMOTIONNEL</small></div>
+<a href="#overview">◫ Accueil</a><a href="#chat">✳ Expression libre</a><a href="#suivi">⌁ Suivi d’humeur</a><a href="#stress">◐ Gestion du stress</a><a href="#ia">◈ Agent IA + RAG</a><a href="#ethique">◇ Éthique</a></aside>
+<main>
+<div class="top"><span>Espace / <b id="crumb">Accueil</b></span><span class="badge">MODE DÉMO</span></div>
+
+<section class="view" id="v-overview"><div class="kicker">Bienvenue</div><h1>Exprime-toi. Respire. Avance.</h1>
+<p>FeelFree AI t’écoute, t’aide à comprendre tes émotions et te propose des exercices issus de ressources validées par des professionnels.</p>
+<a class="btn" href="#chat">＋ Commencer une conversation</a>
+<div class="grid" style="margin-top:1rem"><div class="card stat">Check-ins<b id="sN">0</b>enregistrés</div><div class="card stat">Humeur moyenne<b id="sAvg">—</b>sur 5</div><div class="card stat">Exercices faits<b id="sEx">0</b>respirations guidées</div></div>
+<div class="card"><div class="kicker">Problème</div><p>Stress, pression psychologique, difficulté à exprimer ses émotions — surtout chez les étudiants et les jeunes adultes.</p><div class="kicker">Originalité</div><p>Contrairement à un chatbot généraliste, FeelFree AI est spécialisé dans le soutien émotionnel, avec suivi personnalisé et ressources validées.</p></div></section>
+
+<section class="view" id="v-chat"><div class="kicker">Expression libre</div><h1>Dis-moi ce que tu ressens.</h1>
+<div class="card"><div id="log"><div class="msg bot">Bonjour 💜 Je suis là pour t’écouter. Comment te sens-tu aujourd’hui ?</div></div>
+<div class="chips"><button class="btn ghost" data-q="Je suis stressée avant mes examens">Stress examens</button><button class="btn ghost" data-q="Je dors mal">Sommeil</button><button class="btn ghost" data-q="Je me sens seule">Solitude</button></div>
+<div class="row"><input id="inp" placeholder="Écris ton message…"><button class="btn" id="send">↑</button></div>
+<p class="note">Prototype : réponses prédéfinies, aucun modèle d’IA connecté. FeelFree AI ne pose pas de diagnostic et ne remplace pas un psychologue.</p></div></section>
+
+<section class="view" id="v-suivi"><div class="kicker">Suivi personnalisé</div><h1>Comment vas-tu aujourd’hui ?</h1>
+<div class="card"><div class="moods" id="moods"><button data-v="1">😞</button> <button data-v="2">😕</button> <button data-v="3">😐</button> <button data-v="4">🙂</button> <button data-v="5">😄</button></div>
+<div class="row"><input id="noteIn" placeholder="Un mot sur ta journée (facultatif)"><button class="btn" id="saveM">Enregistrer</button></div>
+<p class="note">Avec ton accord. Données gardées dans ce navigateur seulement.</p></div>
+<div class="card"><h3>Historique</h3><div id="hist" class="note">Aucun check-in pour l’instant.</div><button class="btn ghost" id="clr" style="margin-top:.6rem">Supprimer mon historique</button><span id="clrMsg" class="note"></span></div></section>
+
+<section class="view" id="v-stress"><div class="kicker">Gestion du stress</div><h1>Respiration guidée.</h1>
+<div class="card" style="text-align:center"><div id="circle">Prête ?</div><button class="btn" id="go">▶ Démarrer (1 min)</button><p class="note">Inspire 4 s · expire 4 s, à ton rythme.</p></div>
+<div class="card"><h3>Autres exercices</h3><ul><li>Relaxation musculaire progressive</li><li>Ancrage 5-4-3-2-1 (5 choses vues, 4 entendues…)</li><li>Écrire trois émotions ressenties aujourd’hui</li></ul></div></section>
+
+<section class="view" id="v-ia"><div class="kicker">Comment ça marche</div><h1>Un Agent IA + RAG.</h1>
+<div class="card flow"><div class="step"><b>1. Entrées</b> — message, émotions et situation</div><div class="step"><b>2. Agent IA</b> — analyse le besoin, tient compte (avec accord) des échanges précédents</div><div class="step"><b>3. Système RAG</b> — recherche dans la base validée</div><div class="step"><b>4. Génération</b> — réponse personnalisée (GPT ou Gemini)</div><div class="step"><b>5. Contrôle humain</b> — ressources vérifiées, orientation si situation sensible</div><div class="step"><b>6. Résultat</b> — conseils, exercices et suivi dans le temps</div></div>
+<p class="note">Un seul agent suffit dans la première version ; un système multi-agents n’est pas nécessaire.</p></section>
+
+<section class="view" id="v-ethique"><div class="kicker">Responsabilité</div><h1>Confiance et confidentialité.</h1>
+<div class="card"><h3>Contrainte économique</h3><p>Les appels répétés à l’IA augmentent les coûts → limiter les appels inutiles, optimiser les recherches, ne garder que les données nécessaires.</p></div>
+<div class="card"><h3>Enjeu éthique</h3><ul><li>Consentement et confidentialité garantis.</li><li>Données sécurisées, collecte limitée.</li><li>Consulter ou supprimer son historique à tout moment.</li><li>Ressources validées, usage de l’IA signalé.</li><li>Pas de diagnostic ; orientation vers un professionnel si nécessaire.</li></ul></div></section>
+<p class="note" style="margin-top:2rem">© 2026 FeelFree AI · Projet étudiant ESSECT · DS Digital Marketing</p>
+</main>
+<script>
+const names={overview:"Accueil",chat:"Expression libre",suivi:"Suivi d’humeur",stress:"Gestion du stress",ia:"Agent IA + RAG",ethique:"Éthique"};
+function route(){let h=location.hash.slice(1);if(!names[h])h="overview";document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id=="v-"+h));document.querySelectorAll("aside a").forEach(a=>a.classList.toggle("on",a.hash=="#"+h));crumb.textContent=names[h];main.scrollTop=0}
+const main=document.querySelector("main");addEventListener("hashchange",route);
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let H=load("ff-h",[]),EX=load("ff-ex",0),mood=0;
+function stats(){sN.textContent=H.length;sAvg.textContent=H.length?(H.reduce((a,b)=>a+b.v,0)/H.length).toFixed(1):"—";sEx.textContent=EX;
+hist.innerHTML=H.length?H.slice().reverse().map(x=>`<div>${["","😞","😕","😐","🙂","😄"][x.v]} ${x.d} — ${x.n.replace(/</g,"&lt;")||"…"}</div>`).join(""):"Aucun check-in pour l’instant."}
+moods.onclick=e=>{const b=e.target.closest("button");if(!b)return;mood=+b.dataset.v;moods.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x==b))};
+saveM.onclick=()=>{if(!mood)return;H.push({v:mood,d:new Date().toLocaleDateString("fr-FR"),n:noteIn.value.trim()});save("ff-h",H);noteIn.value="";stats()};
+clr.onclick=()=>{H=[];save("ff-h",H);stats();clrMsg.textContent=" Historique supprimé."};
+const R=[[/suicid|mourir|me faire du mal|en finir/i,"Ce que tu ressens compte beaucoup. Je ne peux pas t’aider seule ici : parle tout de suite à une personne de confiance ou à un professionnel, ou appelle les urgences (190 en Tunisie)."],
+[/exam|stress|pression/i,"Les examens peuvent être stressants, c’est normal. Essaie ceci : inspire lentement, puis expire doucement. Répète plusieurs fois à ton rythme. Tu peux aussi faire l’exercice guidé dans « Gestion du stress »."],
+[/dor|sommeil|nuit/i,"Le manque de sommeil pèse sur le moral. Une respiration lente au coucher et moins d’écrans le soir peuvent aider. Si ça dure, parles-en à un médecin."],
+[/seul|solitude/i,"Se sentir seule est difficile. Y a-t-il une personne à qui tu pourrais écrire aujourd’hui, même un petit message ?"]];
+function reply(t){for(const[r,a]of R)if(r.test(t))return a;return"Merci de partager ça avec moi. Peux-tu m’en dire un peu plus sur ce que tu ressens ?"}
+function add(t,c){const d=document.createElement("div");d.className="msg "+c;d.textContent=t;log.appendChild(d);log.scrollTop=1e5}
+function ask(t){if(!t.trim())return;add(t,"me");inp.value="";setTimeout(()=>add(reply(t),"bot"),500)}
+send.onclick=()=>ask(inp.value);inp.onkeydown=e=>{if(e.key=="Enter")ask(inp.value)};
+document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>ask(b.dataset.q));
+let tm;go.onclick=()=>{clearInterval(tm);let n=0,ins=true;const c=circle;const tick=()=>{c.style.transform=ins?"scale(1.35)":"scale(1)";c.textContent=ins?"Inspire…":"Expire…";ins=!ins;if(++n>15){clearInterval(tm);c.style.transform="scale(1)";c.textContent="Bravo 💜";EX++;save("ff-ex",EX);stats()}};tick();tm=setInterval(tick,4000)};
+stats();route();
+</script></body></html>
